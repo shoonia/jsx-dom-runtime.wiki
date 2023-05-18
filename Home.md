@@ -2,6 +2,8 @@
 
 ## Syntax
 
+Support the general [JSX](https://facebook.github.io/jsx/) syntax.
+
 ### Function Components
 
 Function components must start with a capital letter or they won’t work.
