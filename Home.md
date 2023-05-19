@@ -1,6 +1,6 @@
 # jsx-dom-runtime
 
-The [Babel](https://babeljs.io/) plugin transforms JSX syntax to the DOM elements with minimal runtime dependency (~500 B).
+The [Babel](https://babeljs.io/) plugin transforms JSX syntax to the DOM elements with minimal runtime dependency (~500 B). Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/) and [MathML](https://www.w3.org/TR/MathML3/) tags.
 
 **source code:**
 
@@ -55,6 +55,41 @@ Add preset to your [`.babelrc`](https://babeljs.io/docs/en/config-files) file.
 ## Syntax
 
 Support the general [JSX](https://facebook.github.io/jsx/) syntax.
+
+## Event handling
+
+There are two ways to add event handling to a DOM Element.
+
+The first one it's using the DOM event properties that start with `on*` as `onclick` or `ondblclick`.
+
+```js
+<button
+  type="button"
+  onclick={(event) => { }}
+  ondblclick={(event) => { }}
+>
+  Click Me!
+</button>;
+```
+
+**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property. It's the same behavior in the HTML code.
+
+```js
+object.onclick = (event) => { }
+```
+
+The second way, use a `ref` callback. The `ref` callback will be called with a target element when the element will be created.
+
+```js
+<button
+  type="button"
+  ref={(node) => {
+    node.addEventListener('click', (event) => { });
+    node.addEventListener('dblclick', (event) => { }, { once: true });
+  }}>
+  Click Me!
+</button>;
+```
 
 ### Function Components
 
