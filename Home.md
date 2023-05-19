@@ -72,10 +72,19 @@ The first one it's using the DOM event properties that start with `on*` as `oncl
 </button>;
 ```
 
-**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property. It's the same behavior in the HTML code.
+**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property. 
+
+_It's the same behavior in the HTML code:_
+
+```html
+<!-- HTML -->
+<button type="button" onclick="eventListener">Click Me!</button>
+```
+_Or on vanilla JavaScript:_
 
 ```js
-object.onclick = (event) => { }
+// JavaScript
+document.querySelector('button').onclick = (event) => { }
 ```
 
 The second way, use a `ref` callback. The `ref` callback will be called with a target element when the element will be created.
