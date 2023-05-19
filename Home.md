@@ -1,5 +1,55 @@
 # jsx-dom-runtime
 
+The [Babel](https://babeljs.io/) plugin transforms JSX syntax to the DOM elements with minimal runtime dependency (~500 B).
+
+**source code:**
+
+```js
+document.body.append(
+  <main class="box">
+    <h1 class="title">Hello World!</h1>
+  </main>
+);
+```
+
+**after compilation:**
+
+```js
+import { jsx as _jsx } from "jsx-dom-runtime";
+
+document.body.append(
+  _jsx("main", {
+    class: "box",
+    children: _jsx("h1", {
+      class: "title",
+      children: "Hello World!"
+    })
+  })
+);
+```
+
+## Install
+
+```bash
+npm i jsx-dom-runtime
+# or
+yarn add jsx-dom-runtime
+```
+
+## How to use
+
+Add preset to your [`.babelrc`](https://babeljs.io/docs/en/config-files) file.
+
+**.babelrc**
+
+```json
+{
+  "presets": [
+    "jsx-dom-runtime/babel-preset"
+  ]
+}
+```
+
 ## Syntax
 
 Support the general [JSX](https://facebook.github.io/jsx/) syntax.
@@ -110,6 +160,56 @@ document.body.append(
 );
 ```
 
+### properties
+
+Add support of the DOM Element object properties. By default supported property `value`.
+
+```js
+import { properties } from 'jsx-dom-runtime';
+
+properties.add('textContent') // https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
+  .add('innerHTML') // https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
+  .add('volume') // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume
+  .add('muted'); // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted
+
+document.body.append(
+  <>
+    <div textContent="Hello, world!" />
+    <div innerHTML="<p>Hello, world!</p>" />
+    <audio
+      src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+      controls
+      volume={0.9}
+      muted
+    />
+  </>
+);
+```
+
+TypeScript types definition for the DOM Element properties
+
+`global.d.ts`
+
+```ts
+declare global {
+  namespace JSX {
+    // add types for all JSX elements
+    interface Attributes {
+      textContent?: string;
+      innerHTML?: string;
+    }
+
+    // add types only for Audio element
+    interface HTMLAudioElementAttributes {
+      volume?: number;
+      muted?: boolean;
+    }
+  }
+}
+
+export {};
+```
+
 ### extensions
 
 Add custom attributes in `JSX.Element`.
@@ -140,20 +240,21 @@ document.body.append(
   />
 );
 ```
-
-<details>
-  <summary>
-    TypeScript types definition for custom attributes and properties
-  </summary>
+TypeScript types definition for custom attributes:
 
 `global.d.ts`
 
 ```ts
 declare global {
   namespace JSX {
+    // add types for all JSX elements
     interface Attributes {
       'x-class'?: string[];
       'x-dataset'?: Record<string, string>;
+    }
+
+    // add types only for Input elements
+    interface HTMLInputElementAttributes {
       'x-autofocus'?: number;
     }
   }
@@ -161,62 +262,12 @@ declare global {
 
 export {};
 ```
-</details>
 
 Result
 
 ```html
 <input class="one two" data-testid="test" data-hook="text">
 ```
-
-### properties
-
-Add support of the DOM Element object properties. By default supported property `value`.
-
-```js
-import { properties } from 'jsx-dom-runtime';
-
-properties.add('textContent') // https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
-  .add('innerHTML') // https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
-  .add('volume') // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume
-  .add('muted'); // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted
-
-document.body.append(
-  <>
-    <div textContent="Hello, world!" />
-    <div innerHTML="<p>Hello, world!</p>" />
-    <audio
-      src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
-      controls
-      volume={0.9}
-      muted
-    />
-  </>
-);
-```
-
-<details>
-  <summary>
-    TypeScript types definition for custom attributes and properties
-  </summary>
-
-`global.d.ts`
-
-```ts
-declare global {
-  namespace JSX {
-    interface Attributes {
-      textContent?: string;
-      innerHTML?: string;
-      muted?: boolean;
-      volume?: number;
-    }
-  }
-}
-
-export {};
-```
-</details>
 
 ## TypeScript Support
 
@@ -270,3 +321,7 @@ const App: FC<Props> = ({ text }) => (
 
 document.body.append(<App text="Hello!" />);
 ```
+
+## License
+
+[MIT](https://github.com/shoonia/jsx-dom-runtime/blob/master/LICENSE)
