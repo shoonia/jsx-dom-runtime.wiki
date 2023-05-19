@@ -242,6 +242,13 @@ document.body.append(
   />
 );
 ```
+
+Result
+
+```html
+<input class="one two" data-testid="test" data-hook="text">
+```
+
 TypeScript types definition for custom attributes:
 
 `global.d.ts`
@@ -263,12 +270,6 @@ declare global {
 }
 
 export {};
-```
-
-Result
-
-```html
-<input class="one two" data-testid="test" data-hook="text">
 ```
 
 ## TypeScript Support
