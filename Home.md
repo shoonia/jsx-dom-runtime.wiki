@@ -1,6 +1,6 @@
 # jsx-dom-runtime
 
-The [Babel](https://babeljs.io/) plugin transforms JSX syntax to the DOM elements with minimal runtime dependency (~500 B). Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/) and [MathML](https://www.w3.org/TR/MathML3/) tags.
+The [Babel](https://babeljs.io/) plugin transforms [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency in ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/) and [MathML](https://www.w3.org/TR/MathML3/) tags.
 
 **source code:**
 
