@@ -28,6 +28,8 @@ document.body.append(
 );
 ```
 
+You don't need to import any dependencies to your code. The babel will automatically import all necessary functions.
+
 ## Install
 
 ```bash
