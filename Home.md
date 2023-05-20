@@ -1,6 +1,6 @@
 # jsx-dom-runtime
 
-The [Babel](https://babeljs.io/) plugin transforms [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency in ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/) and [MathML](https://www.w3.org/TR/MathML3/) tags.
+It's the [Babel](https://babeljs.io/) plugin to transforms [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/), and [MathML](https://www.w3.org/TR/MathML3/) tags.
 
 **source code:**
 
@@ -74,12 +74,39 @@ Attribute `for` instead `htmlFor` DOM property
 + <label for="cheese">Do you like cheese?</label>
 ```
 
+### Style
+
+The `style` attribute supports the JavaScript object and a [string value](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/style). Also, you can use [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
+
+```js
+<div style="background-color: #ffe7e8; border: 2px solid #e66465;" />
+<div style="--color: red;" />
+// or
+<div style={{ backgroundColor: '#ffe7e8', border: '2px solid #e66465' }} />
+<div style={{ '--color': 'red' }} />
+```
+
+### SVG
+
 Use unmodified SVG attributes instead of camelCase style as in React
 
 ```diff
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
 -  <circle fill="none" strokeWidth="2" strokeLinejoin="round" cx="24" cy="24" r="20" />
 +  <circle fill="none" stroke-width="2" stroke-linejoin="round" cx="24" cy="24" r="20" />
+</svg>
+```
+
+Don't use namespaced attributes. The namespaced attributes are deprecated and no longer recommended.
+
+Instead of `xlink:href` you should use `href`
+
+```diff
+<svg viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+-  <a xlink:href="https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/xlink:href">
++  <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/xlink:href">
+    <text x="10" y="25">MDN Web Docs</text>
+  </a>
 </svg>
 ```
 
