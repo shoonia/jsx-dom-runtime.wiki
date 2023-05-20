@@ -74,13 +74,7 @@ The first one it's using the DOM event properties that start with `on*` as `oncl
 
 **Be attention!** In this way, the event listener will be assigned directly to the Element object as a property. 
 
-_It's the same behavior in the HTML code:_
-
-```html
-<!-- HTML -->
-<button type="button" onclick="eventListener">Click Me!</button>
-```
-_Or on vanilla JavaScript:_
+_equivalent on vanilla JavaScript:_
 
 ```js
 // JavaScript
