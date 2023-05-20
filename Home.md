@@ -56,7 +56,34 @@ Add preset to your [`.babelrc`](https://babeljs.io/docs/en/config-files) file.
 
 Support the general [JSX](https://facebook.github.io/jsx/) syntax.
 
-## Event handling
+### Attributes
+
+Write the attributes closer to HTML that to JavaScript
+
+Use attribute `class` instead of the `className` DOM property as in React.
+
+```diff
+- <div className="box" />
++ <div class="box" />
+```
+
+Attribute `for` instead `htmlFor` DOM property
+
+```diff
+- <label htmlFor="cheese">Do you like cheese?</label>
++ <label for="cheese">Do you like cheese?</label>
+```
+
+Use unmodified SVG attributes instead of camelCase style as in React
+
+```diff
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+-  <circle fill="none" strokeWidth="2" strokeLinejoin="round" cx="24" cy="24" r="20" />
++  <circle fill="none" stroke-width="2" stroke-linejoin="round" cx="24" cy="24" r="20" />
+</svg>
+```
+
+### Event handling
 
 There are two ways to add event handling to a DOM Element.
 
