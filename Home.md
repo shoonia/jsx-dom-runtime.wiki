@@ -402,13 +402,11 @@ Example:
 **src/index.tsx**
 
 ```ts
-import type { FC } from 'jsx-dom-runtime';
-
 interface Props {
   text: string;
 }
 
-const App: FC<Props> = ({ text }) => (
+const App: JSX.FC<Props> = ({ text }) => (
   <div class="card">
     <div class="text">{text}</div>
   </div>
