@@ -7,7 +7,7 @@ It's the [Babel](https://babeljs.io/) plugin to transforms [JSX](https://faceboo
 ```js
 document.body.append(
   <main class="box">
-    <h1 class="title">Hello World!</h1>
+    <h1 class="title">Hello, World!</h1>
   </main>
 );
 ```
@@ -22,7 +22,7 @@ document.body.append(
     class: "box",
     children: _jsx("h1", {
       class: "title",
-      children: "Hello World!"
+      children: "Hello, World!"
     })
   })
 );
@@ -92,8 +92,8 @@ Use unmodified SVG attributes instead of camelCase style as in React
 
 ```diff
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
--  <circle fill="none" strokeWidth="2" strokeLinejoin="round" cx="24" cy="24" r="20" />
-+  <circle fill="none" stroke-width="2" stroke-linejoin="round" cx="24" cy="24" r="20" />
+-  <circle strokeWidth="2" strokeLinejoin="round" cx="24" cy="24" r="20" fill="none" />
++  <circle stroke-width="2" stroke-linejoin="round" cx="24" cy="24" r="20" fill="none" />
 </svg>
 ```
 
