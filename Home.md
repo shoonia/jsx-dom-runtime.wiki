@@ -405,17 +405,34 @@ Example:
 **src/index.tsx**
 
 ```ts
+import { useText } from 'jsx-dom-runtime';
+
 interface Props {
-  text: string;
+  label: string;
 }
 
-const App: JSX.FC<Props> = ({ text }) => (
-  <div class="card">
-    <div class="text">{text}</div>
-  </div>
-);
+const App: JSX.FC<Props> = ({ label }) => {
+  let i = 0;
 
-document.body.append(<App text="Hello!" />);
+  const [textNode, setCount] = useText(i);
+
+  const ref: JSX.Ref<HTMLButtonElement> = (button) => {
+    button.addEventListener('click', () => {
+      setCount(++i);
+    });
+  };
+
+  return (
+    <div class="card">
+      <h1 class="label">{label}</h1>
+      <button ref={ref} type="button">
+        Click me! {textNode}
+      </button>
+    </div>
+  );
+};
+
+document.body.append(<App label="Hello!" />);
 ```
 
 ## License
