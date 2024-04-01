@@ -132,7 +132,10 @@ _equivalent on vanilla JavaScript:_
 
 ```js
 // JavaScript
-document.querySelector('button').onclick = (event) => { }
+const button = document.createElement('button');
+
+button.onclick = (event) => { };
+button.ondblclick = (event) => { };
 ```
 
 The second way, use a `ref` callback. The `ref` callback will be called with a target element when the element will be created.
