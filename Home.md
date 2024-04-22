@@ -369,14 +369,14 @@ export {};
 
 ## TypeScript Support
 
-TypeScript is able used only for type checking. The library doesn't support compilation with TypeScript. Use [`@babel/preset-typescript`](https://babeljs.io/docs/babel-preset-typescript)
+TypeScript can be used only for type checking. The library doesn't support compilation with TypeScript. Use [`@babel/preset-typescript`](https://babeljs.io/docs/babel-preset-typescript)
 
 **.babelrc**
 
 ```json
 {
   "presets": [
-    "@babel/typescript",
+    "@babel/preset-typescript",
     "jsx-dom-runtime/babel-preset"
   ]
 }
