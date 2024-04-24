@@ -99,7 +99,7 @@ Use unmodified SVG attributes instead of camelCase style as in React
 
 Don't use namespaced attributes. The namespaced attributes are deprecated and no longer recommended.
 
-Instead of `xlink:href` you should use `href`
+Instead of [`xlink:href`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/xlink:href) you should use `href`
 
 ```diff
 <svg viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
