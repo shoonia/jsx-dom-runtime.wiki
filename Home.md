@@ -432,16 +432,14 @@ const App: JSX.FC<Props> = ({ label }) => {
 
   const [textNode, setCount] = useText(i);
 
-  const ref: JSX.Ref<HTMLButtonElement> = (button) => {
-    button.addEventListener('click', () => {
-      setCount(++i);
-    });
+  const clickHandler: EventListener = () => {
+    setCount(++i);
   };
 
   return (
     <div class="card">
       <h1 class="label">{label}</h1>
-      <button ref={ref} type="button">
+      <button type="button" on:click={clickHandler}>
         Click me! {textNode}
       </button>
     </div>
