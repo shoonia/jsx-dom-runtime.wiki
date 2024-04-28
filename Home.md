@@ -210,7 +210,7 @@ const addItem = () => {
 
 document.body.append(
   <>
-    <button type="button" onclick={addItem}>
+    <button type="button" on:click={addItem}>
       Add Item
     </button>
     <ul ref={ref} />
