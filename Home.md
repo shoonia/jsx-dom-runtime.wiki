@@ -248,7 +248,7 @@ const [text, setText] = useText('The initial text');
 document.body.append(
   <>
     <p>{text}</p>
-    <button type="button" onclick={() => {
+    <button type="button" on:click={() => {
       setText('Clicked!');
     }}>
       Click me
