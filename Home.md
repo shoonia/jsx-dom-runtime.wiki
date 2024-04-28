@@ -112,9 +112,9 @@ Instead of [`xlink:href`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attri
 
 ### Event handling
 
-There are two ways to add event handling to a DOM Element.
+There are a few ways to add event handling to a DOM Element.
 
-The first one it's using the DOM event properties that start with `on*` as `onclick` or `ondblclick`.
+Using the [event handler properties](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_handler_properties) that start with `on*` as `onclick` or `ondblclick`.
 
 ```js
 <button
@@ -126,25 +126,41 @@ The first one it's using the DOM event properties that start with `on*` as `oncl
 </button>;
 ```
 
-**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property. 
-
-_equivalent on vanilla JavaScript:_
+**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property.
 
 ```js
-// JavaScript
-const button = document.createElement('button');
-
+// Equivalent on vanilla JavaScript
 button.onclick = (event) => { };
 button.ondblclick = (event) => { };
 ```
 
-The second way, use a `ref` callback. The `ref` callback will be called with a target element when the element will be created.
+Using the namespace syntax for the event listener that start with `on:*` as `on:change` or `on:focus`.
+
+```js
+<input
+  type="text"
+  on:change={(event) => { }}
+  on:focus={(event) => { }}
+/>
+```
+
+After the compilation, it registers the event with [`addEventListener`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
+```js
+// Equivalent on vanilla JavaScript
+input.addEventListener('change', (event) => { });
+input.addEventListener('focus', (event) => { });
+```
+
+Using `ref` callback. The callback will be called with a target element when the element will be created.
 
 ```js
 <button
   type="button"
   ref={(node) => {
-    node.addEventListener('click', (event) => { });
+    // Use capture phase
+    node.addEventListener('click', (event) => { }, true);
+    // With event options
     node.addEventListener('dblclick', (event) => { }, { once: true });
   }}>
   Click Me!
