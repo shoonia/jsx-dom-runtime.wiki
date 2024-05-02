@@ -196,7 +196,7 @@ document.body.append(
 
 ### Creating Refs
 
-Adding a reference to a DOM Element
+Adding a reference to a DOM Element. When a ref is passed to an element in create, a reference to the node becomes accessible at the `current` attribute of the ref
 
 ```js
 import { useRef } from 'jsx-dom-runtime';
@@ -204,8 +204,8 @@ import { useRef } from 'jsx-dom-runtime';
 const ref = useRef();
 
 const addItem = () => {
-  // add to the start of the list
-  ref.current.prepend(<li>New Item</li>);
+  // add an item to the list
+  ref.current.append(<li>New Item</li>);
 };
 
 document.body.append(
