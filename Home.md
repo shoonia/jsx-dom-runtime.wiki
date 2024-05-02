@@ -245,12 +245,14 @@ import { useText } from 'jsx-dom-runtime';
 
 const [text, setText] = useText('The initial text');
 
+const clickHandler = () => {
+  setText('Clicked!');
+};
+
 document.body.append(
   <>
     <p>{text}</p>
-    <button type="button" on:click={() => {
-      setText('Clicked!');
-    }}>
+    <button type="button" on:click={clickHandler}>
       Click me
     </button>
   </>
