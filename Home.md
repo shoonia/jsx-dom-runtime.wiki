@@ -220,8 +220,10 @@ document.body.append(
 
 ### Callback Refs
 
+Another way to get the reference to an element can be done by passing a function callback. The callback will be called with the actual reference DOM element
+
 ```js
-const callbackRef = (node) => {
+const setRef = (node) => {
   node.addEventListener('focusin', () => {
     node.style.backgroundColor = 'pink';
   });
@@ -232,7 +234,7 @@ const callbackRef = (node) => {
 };
 
 document.body.append(
-  <input type="text" ref={callbackRef} />
+  <input type="text" ref={setRef} />
 );
 ```
 
