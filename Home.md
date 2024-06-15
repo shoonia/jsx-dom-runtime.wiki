@@ -436,7 +436,7 @@ const App: JSX.FC<Props> = ({ label }) => {
 
   const [textNode, setCount] = useText(i);
 
-  const clickHandler: EventListener = () => {
+  const clickHandler: JSX.EventListener = () => {
     setCount(++i);
   };
 
