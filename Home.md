@@ -114,7 +114,7 @@ Instead of [`xlink:href`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attri
 
 There are a few ways to add event handling to a DOM Element.
 
-Using the [event handler properties](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_handler_properties) that start with `on*` as `onclick` or `ondblclick`.
+1. Using the [event handler properties](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_handler_properties) that start with `on*` as `onclick` or `ondblclick`.
 
 ```js
 <button
@@ -134,7 +134,7 @@ button.onclick = (event) => { };
 button.ondblclick = (event) => { };
 ```
 
-Using the namespace syntax for the event listener that start with `on:*` as `on:change` or `on:focus`.
+2. Using the namespace syntax for the event listener that start with `on:*` as `on:change` or `on:focus`.
 
 ```js
 <input
@@ -152,7 +152,7 @@ input.addEventListener('change', (event) => { });
 input.addEventListener('focus', (event) => { });
 ```
 
-Using `ref` callback. The callback will be called with a target element when the element will be created.
+3. Using `ref` callback. The callback will be called with a target element when the element will be created.
 
 ```js
 <button
