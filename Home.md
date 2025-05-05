@@ -277,56 +277,6 @@ document.body.append(
 );
 ```
 
-### properties
-
-Add support of the DOM Element object properties. By default supported property `value`.
-
-```js
-import { properties } from 'jsx-dom-runtime';
-
-properties.add('textContent') // https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
-  .add('innerHTML') // https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
-  .add('volume') // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume
-  .add('muted'); // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted
-
-document.body.append(
-  <>
-    <div textContent="Hello, world!" />
-    <div innerHTML="<p>Hello, world!</p>" />
-    <audio
-      src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
-      controls
-      volume={0.9}
-      muted
-    />
-  </>
-);
-```
-
-TypeScript types definition for the DOM Element properties
-
-`global.d.ts`
-
-```ts
-declare global {
-  namespace JSX {
-    // add types for all JSX elements
-    interface Attributes {
-      textContent?: string;
-      innerHTML?: string;
-    }
-
-    // add types only for Audio element
-    interface HTMLAudioElementAttributes {
-      volume?: number;
-      muted?: boolean;
-    }
-  }
-}
-
-export {};
-```
-
 ### extensions
 
 Add custom attributes in `JSX.Element`.
