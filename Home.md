@@ -19,12 +19,10 @@ import { jsx as _jsx } from "jsx-dom-runtime";
 
 document.body.append(
   _jsx("main", {
-    class: "box",
-    children: _jsx("h1", {
-      class: "title",
-      children: "Hello, World!"
-    })
-  })
+    class: "box"
+  }, _jsx("h1", {
+    class: "title"
+  }, "Hello, World!"))
 );
 ```
 
