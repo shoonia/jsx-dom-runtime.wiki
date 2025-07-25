@@ -1,6 +1,6 @@
 # jsx-dom-runtime
 
-It's the [Babel](https://babeljs.io/) plugin to transforms [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/), and [MathML](https://www.w3.org/TR/MathML3/) tags.
+It's the [Babel](https://babeljs.io/) plugin to transform [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/), and [MathML](https://www.w3.org/TR/MathML3/) tags.
 
 **source code:**
 
@@ -26,7 +26,7 @@ document.body.append(
 );
 ```
 
-You don't need to import any dependencies to your code. The babel will automatically import all necessary functions.
+The Babel preset handles the injection of runtime functions, so no manual imports are required.
 
 ## Install
 
@@ -36,9 +36,9 @@ npm i jsx-dom-runtime
 yarn add jsx-dom-runtime
 ```
 
-## How to use
+## Configuration
 
-Add preset to your [`.babelrc`](https://babeljs.io/docs/en/config-files) file.
+To enable JSX transformation, add the `jsx-dom-runtime/babel-preset` to your [Babel configuration file](https://babeljs.io/docs/en/config-files) (e.g., `.babelrc` or `babel.config.json`). This preset configures Babel to correctly transform JSX syntax into DOM elements using this library's runtime.
 
 **.babelrc**
 
@@ -52,11 +52,11 @@ Add preset to your [`.babelrc`](https://babeljs.io/docs/en/config-files) file.
 
 ## Syntax
 
-Support the general [JSX](https://facebook.github.io/jsx/) syntax.
+This library supports the standard [JSX syntax](https://facebook.github.io/jsx/), allowing you to write HTML-like code in your JavaScript files. Below are some examples of how to use different features.
 
 ### Attributes
 
-Write the attributes closer to HTML that to JavaScript
+Write the attributes closer to HTML than to JavaScript
 
 Use attribute `class` instead of the `className` DOM property as in React.
 
@@ -65,8 +65,7 @@ Use attribute `class` instead of the `className` DOM property as in React.
 + <div class="box" />
 ```
 
-Attribute `for` instead `htmlFor` DOM property
-
+- Use `for` instead of `htmlFor`:
 ```diff
 - <label htmlFor="cheese">Do you like cheese?</label>
 + <label for="cheese">Do you like cheese?</label>
@@ -124,7 +123,7 @@ There are a few ways to add event handling to a DOM Element.
 </button>;
 ```
 
-**Be attention!** In this way, the event listener will be assigned directly to the Element object as a property.
+**Attention!** In this way, the event listener will be assigned directly to the Element object as a property.
 
 ```js
 // Equivalent on vanilla JavaScript
@@ -150,7 +149,7 @@ input.addEventListener('change', (event) => { });
 input.addEventListener('focus', (event) => { });
 ```
 
-3. Using `ref` callback. The callback will be called with a target element when the element will be created.
+3. Using `ref` callback. The callback will be called with the target element when it is created.
 
 ```js
 <button
@@ -179,7 +178,7 @@ document.body.append(<App name="Bob" />);
 
 ### Fragments
 
-Use `<>...</>` syntax, to group multiple elements together. Under the hood, it use [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment) interface.
+Use `<>...</>` syntax, to group multiple elements together. Under the hood, it uses the [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment) interface.
 
 ```js
 document.body.append(
@@ -337,7 +336,7 @@ export {};
 
 ## TypeScript Support
 
-TypeScript can be used only for type checking. The library doesn't support compilation with TypeScript. Use [`@babel/preset-typescript`](https://babeljs.io/docs/babel-preset-typescript)
+This library uses TypeScript for type-checking only. For compilation, it relies on Babel. Use the [`@babel/preset-typescript`](https://babeljs.io/docs/babel-preset-typescript) preset to transform TypeScript files.
 
 **.babelrc**
 
@@ -350,7 +349,7 @@ TypeScript can be used only for type checking. The library doesn't support compi
 }
 ```
 
-To provide type checking add [`tsconfig.json`](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) file to your project:
+To enable type-checking for JSX, create a `tsconfig.json` file in your project root. This configuration tells the TypeScript compiler how to handle JSX syntax and module resolution for this library:
 
 **tsconfig.json**
 
