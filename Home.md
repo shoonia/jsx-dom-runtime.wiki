@@ -164,6 +164,97 @@ input.addEventListener('focus', (event) => { });
 </button>;
 ```
 
+### Attribute Directives
+
+Use the `attr:*` directive to set HTML attributes directly on elements. This is particularly useful for setting custom attributes, data attributes, or when you need to ensure a value is set as an attribute rather than a property.
+
+```js
+<div
+  attr:data-id="123"
+  attr:aria-label="Custom label"
+  attr:custom-attribute="value"
+/>
+```
+
+The `attr:*` directive uses [`setAttribute()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute) to set attributes on the DOM element:
+
+```js
+// Equivalent on vanilla JavaScript
+div.setAttribute('data-id', '123');
+div.setAttribute('aria-label', 'Custom label');
+div.setAttribute('custom-attribute', 'value');
+```
+
+**Common use cases:**
+
+- Setting custom data attributes
+- Setting attributes that must be strings
+- Ensuring attributes are represented in the HTML markup
+
+```js
+// Set data attributes
+<div attr:data-testid="submit-button" attr:data-track="click" />
+
+// Set ARIA attributes
+<button attr:aria-expanded="false" attr:aria-controls="menu" />
+
+// Set custom attributes
+<img attr:loading="lazy" attr:custom-src={imageUrl} />
+
+// Boolean attributes (empty values become "true")
+<input attr:required />
+```
+
+**Value handling:**
+- String and numeric values are converted to strings
+- Boolean `true` or empty attributes become `"true"`
+- `null` and `undefined` values are ignored
+- Objects are converted using `toString()`
+
+### Property Directives
+
+Use the `prop:*` directive to set DOM properties directly on elements. This is useful when you need to set properties that don't have corresponding HTML attributes or when you want to bypass attribute parsing.
+
+```js
+<div
+  prop:id="my-div"
+  prop:textContent="Hello World"
+  prop:_customProperty={customValue}
+/>
+```
+
+The `prop:*` directive sets properties directly on the DOM element, similar to how you would in vanilla JavaScript:
+
+```js
+// Equivalent on vanilla JavaScript
+div.id = "my-div";
+div.textContent = "Hello World";
+div._customProperty = customValue;
+```
+
+**Common use cases:**
+
+- Setting `textContent` or `innerHTML` directly
+- Setting any available element property directly
+- Working with custom properties on elements
+- Setting properties that behave differently than their attribute counterparts
+
+```js
+// Set text content directly
+<span prop:textContent="This text is set via property" />
+
+// Set HTML content
+<div prop:innerHTML="<p>This is <strong>HTML</strong> content</p>" />
+
+// Add to classList
+<div prop:classList="new-class" />
+
+// Custom properties
+<div prop:customData={complexObject} />
+```
+
+**Note:** Property directives are processed after attribute directives (`attr:*`) but before event handlers and refs.
+
 ### Function Components
 
 Function components must start with a capital letter or they won’t work.
