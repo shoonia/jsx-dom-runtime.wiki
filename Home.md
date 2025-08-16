@@ -269,7 +269,7 @@ document.body.append(<App name="Bob" />);
 
 ### Fragments
 
-Use `<>...</>` syntax, to group multiple elements together. Under the hood, it uses the [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment) interface.
+Use `<>...</>` syntax to group multiple elements together without creating an extra wrapper element. This is useful when you need to return multiple elements from a component or when you want to avoid unnecessary DOM nesting. Under the hood, it uses the [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment) interface, which provides efficient DOM manipulation.
 
 ```js
 document.body.append(
@@ -424,6 +424,70 @@ declare global {
 
 export {};
 ```
+
+## ESLint Support
+
+This library provides [ESLint](https://eslint.org) rules to help you write better JSX code and catch common mistakes. The rules are designed to work with **ESLint v9** and help enforce best practices when using jsx-dom-runtime.
+
+**Configuration**
+
+Add the jsx-dom-runtime ESLint plugin to your `eslint.config.js` file ([ESLint v9 flat config](https://eslint.org/docs/latest/use/configure/configuration-files)):
+
+
+**Option 1: Basic Configuration**
+
+Use the jsx-dom-runtime plugin with default settings:
+
+**eslint.config.js**
+
+```js
+import jsxDomRuntime from 'jsx-dom-runtime/eslint-plugin';
+
+export default [
+  jsxDomRuntime,
+];
+```
+
+**Option 2: Complete Setup with TypeScript**
+
+Use the pre-configured setup that includes TypeScript, JavaScript, and jsx-dom-runtime rules:
+
+**eslint.config.js**
+
+```js
+import js from '@eslint/js';
+import ts from 'typescript-eslint';
+import jsxDomRuntime from 'jsx-dom-runtime/eslint-plugin';
+
+export default ts.config(
+  js.configs.recommended,
+  ...ts.configs.recommended,
+  jsxDomRuntime,
+  {
+    rules: {
+      // Override jsx-dom-runtime default rule configurations
+      'jsx-dom-runtime/no-spread-attribute-in-dom-element': 'error',
+      'jsx-dom-runtime/no-children-in-void-element': 'error',
+      'jsx-dom-runtime/no-spread-children': 'error',
+      'jsx-dom-runtime/no-legacy-event-handler': 'warn',
+      'jsx-dom-runtime/prefer-attributes-over-properties': 'error',
+      'jsx-dom-runtime/jsx-import': 'warn',
+      // Add your project-specific ESLint rules here (TypeScript, Prettier, etc.)
+    },
+  },
+);
+```
+
+**Available Rules**
+
+| Rule Name | Description | Auto-fixable |
+|-----------|-------------|--------------|
+| `jsx-dom-runtime/jsx-import` | Enforces importing from "jsx-dom-runtime" instead of "jsx-dom-runtime/jsx-runtime" | `import { jsx } from "jsx-dom-runtime/jsx-runtime"` → `import { jsx } from "jsx-dom-runtime"` |
+| `jsx-dom-runtime/no-children-in-void-element` | Prevents adding children to [void HTML elements](https://developer.mozilla.org/en-US/docs/Glossary/Void_element) (`<img/>`, `<br/>`, `<hr/>`, etc.). Also enforces self-closing syntax for void elements | `<br></br>` → `<br />`, `<img src="..."></img>` → `<img src="..." />` |
+| `jsx-dom-runtime/no-legacy-event-handler` | Suggests using `on:*` event directive syntax instead of legacy `on*` handlers for better event management | No |
+| `jsx-dom-runtime/no-spread-attribute-in-dom-element` | Disallows JSX spread attributes in HTML/SVG/MathML elements to maintain explicit attribute declarations | No |
+| `jsx-dom-runtime/no-spread-children` | Disallows JSX spread children (e.g., `{...items}` as a child). Use the value directly instead | `<div>{...items}</div>` → `<div>{items}</div>` |
+| `jsx-dom-runtime/prefer-attributes-over-properties` | Suggests using HTML attributes (class, for) over DOM properties (className, htmlFor). Use `prop:*` directive if you need the property instead | `<div className="box" />` → `<div class="box" />`, `<label htmlFor="input" />` → `<label for="input" />` |
 
 ## TypeScript Support
 
