@@ -461,8 +461,8 @@ import tslint from 'typescript-eslint';
 import jsxDomRuntime from 'jsx-dom-runtime/eslint-plugin';
 
 export default defineConfig(
-  js.configs.recommended,
-  ts.configs.recommended,
+  eslint.configs.recommended,
+  tslint.configs.recommended,
   jsxDomRuntime,
   {
     rules: {
