@@ -455,13 +455,14 @@ Use the pre-configured setup that includes TypeScript, JavaScript, and jsx-dom-r
 **eslint.config.js**
 
 ```js
-import js from '@eslint/js';
-import ts from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
+import eslint from '@eslint/js';
+import tslint from 'typescript-eslint';
 import jsxDomRuntime from 'jsx-dom-runtime/eslint-plugin';
 
-export default ts.config(
+export default defineConfig(
   js.configs.recommended,
-  ...ts.configs.recommended,
+  ts.configs.recommended,
   jsxDomRuntime,
   {
     rules: {
