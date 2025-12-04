@@ -365,66 +365,6 @@ document.body.append(
 );
 ```
 
-### extensions
-
-Add custom attributes in `JSX.Element`.
-
-```js
-import { extensions } from 'jsx-dom-runtime';
-
-extensions
-  .set('x-class', (node, value) => {
-    node.setAttribute('class', value.filter(Boolean).join(' '));
-  })
-  .set('x-dataset', (node, value) => {
-    for (let key in value) {
-      if (value[key] != null) {
-        node.dataset[key] = value[key];
-      }
-    }
-  })
-  .set('x-autofocus', (node, value) => {
-    setTimeout(() => node.focus(), value);
-  });
-
-document.body.append(
-  <input
-    x-class={['one', 'two']}
-    x-dataset={{ testid: 'test', hook: 'text' }}
-    x-autofocus={1000}
-  />
-);
-```
-
-Result
-
-```html
-<input class="one two" data-testid="test" data-hook="text">
-```
-
-TypeScript types definition for custom attributes:
-
-`global.d.ts`
-
-```ts
-declare global {
-  namespace JSX {
-    // add types for all JSX elements
-    interface Attributes {
-      'x-class'?: string[];
-      'x-dataset'?: Record<string, string>;
-    }
-
-    // add types only for Input elements
-    interface HTMLInputElementAttributes {
-      'x-autofocus'?: number;
-    }
-  }
-}
-
-export {};
-```
-
 ## ESLint Support
 
 This library provides [ESLint](https://eslint.org) rules to help you write better JSX code and catch common mistakes. The rules are designed to work with **ESLint v9** and help enforce best practices when using jsx-dom-runtime.
