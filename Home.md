@@ -1,6 +1,6 @@
 # jsx-dom-runtime
 
-It's the [Babel](https://babeljs.io/) plugin to transform [JSX](https://facebook.github.io/jsx/) syntax to the [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency ~500 B. Support [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/), and [MathML](https://www.w3.org/TR/MathML3/) tags.
+This is a [Babel](https://babeljs.io/) plugin to transform [JSX](https://facebook.github.io/jsx/) syntax to [DOM](https://dom.spec.whatwg.org/) elements with minimal runtime dependency ~500 B. It supports [HTML](https://html.spec.whatwg.org/multipage/), [SVG](https://www.w3.org/TR/SVG/), and [MathML](https://www.w3.org/TR/MathML3/) tags.
 
 **source code:**
 
@@ -50,6 +50,36 @@ To enable JSX transformation, add the `jsx-dom-runtime/babel-preset` to your [Ba
 }
 ```
 
+### Vite
+
+When using [Vite](https://vite.dev/), you need to configure Babel to transform JSX since Vite's default esbuild JSX transform doesn't support this library's custom JSX runtime.
+
+**vite.config.ts**
+
+```ts
+import { defineConfig } from 'vite';
+import babel from '@rollup/plugin-babel';
+
+export default defineConfig(() => {
+  return {
+    esbuild: {
+      // Preserve JSX syntax in esbuild's output instead of transforming it.
+      // This allows Babel to process the JSX later in the build pipeline.
+      jsx: 'preserve',
+    },
+    plugins: [
+      babel({
+        extensions: ['.js', '.jsx', '.ts', '.tsx'],
+        babelHelpers: 'bundled',
+        presets: [
+          'jsx-dom-runtime/babel-preset',
+        ],
+      }),
+    ],
+  };
+});
+```
+
 ## Syntax
 
 This library supports the standard [JSX syntax](https://facebook.github.io/jsx/), allowing you to write HTML-like code in your JavaScript files. Below are some examples of how to use different features.
@@ -73,7 +103,7 @@ Use attribute `class` instead of the `className` DOM property as in React.
 
 ### Style
 
-The `style` attribute supports the JavaScript object and a [string value](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/style). Also, you can use [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
+The `style` attribute supports a JavaScript object and a [string value](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/style). You can also use [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
 
 ```js
 <div style="background-color: #ffe7e8; border: 2px solid #e66465;" />
@@ -111,7 +141,7 @@ Instead of [`xlink:href`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attri
 
 There are a few ways to add event handling to a DOM Element.
 
-1. Using the [event handler properties](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_handler_properties) that start with `on*` as `onclick` or `ondblclick`.
+1. Using the [event handler properties](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_handler_properties) that start with `on*` such as `onclick` or `ondblclick`.
 
 ```js
 <button
@@ -131,7 +161,7 @@ button.onclick = (event) => { };
 button.ondblclick = (event) => { };
 ```
 
-2. Using the namespace syntax for the event listener that start with `on:*` as `on:change` or `on:focus`.
+2. Using the namespace syntax for event listeners that starts with `on:*` such as `on:change` or `on:focus`.
 
 ```js
 <input
@@ -284,7 +314,7 @@ document.body.append(
 
 ### Creating Refs
 
-Adding a reference to a DOM Element. When a ref is passed to an element in create, a reference to the node becomes accessible at the `current` attribute of the ref
+Adding a reference to a DOM Element. When a ref is passed to an element during creation, a reference to the node becomes accessible at the `current` attribute of the ref
 
 ```js
 import { useRef } from 'jsx-dom-runtime';
@@ -308,7 +338,7 @@ document.body.append(
 
 ### Callback Refs
 
-Another way to get the reference to an element can be done by passing a function callback. The callback will be called with the actual reference DOM element
+Another way to get a reference to an element is by passing a function callback. The callback will be called with the actual DOM element reference
 
 ```js
 const setRef = (node) => {
@@ -351,7 +381,7 @@ document.body.append(
 
 ### Template
 
-Get template from a string.
+Get a template from a string.
 
 ```js
 import { Template } from 'jsx-dom-runtime';
